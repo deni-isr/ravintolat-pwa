@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profiili – Ravintolat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css" />
+  <meta name="theme-color" content="#4a53fa">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <div class="brand">Ravintolat</div>
+      <nav class="nav">
+        <a href="/index.html" class="btn ghost">Etusivu</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container center">
+      <h1>Profiili</h1>
+      <p class="muted">Päivitä tietosi ja hallitse suosikkeja.</p>
+    </div>
+  </section>
+
+  <!-- Profile content -->
+  <main class="container" style="padding: 1.25rem 0 2rem;">
+    <div class="profile-grid">
+      <!-- Card: User info -->
+      <section class="card">
+        <h2>Omat tiedot</h2>
+        <div class="profile-row">
+          <img id="profilePreview" class="avatar" alt="Profiilikuva" />
+          <div class="profile-fields">
+            <label>Nimi
+              <input type="text" id="profileName" placeholder="Etunimi Sukunimi">
+            </label>
+            <label>Sähköposti
+              <input type="email" id="profileEmail" disabled>
+            </label>
+            <label>Profiilikuva
+              <input type="file" id="profileImage" accept="image/*">
+            </label>
+            <div class="row">
+              <button id="saveProfileBtn" class="btn primary">Tallenna</button>
+              <button id="logoutBtn" class="btn danger">Kirjaudu ulos</button>
+              <button id="deleteAccountBtn" class="btn">Poista tili</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card: Favorites -->
+      <section class="card">
+        <h2>Suosikit</h2>
+        <div id="favoritesList" class="cards"></div>
+        <p id="noFavs" class="muted" style="margin:.25rem 0 0;" hidden>Ei suosikkeja vielä.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container center">
+      <small>Viimeisin päivitys: <span id="year"></span></small>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/profile.ts"></script>
+</body>
+</html>

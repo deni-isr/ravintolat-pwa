@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ravintolat – PWA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css" />
+
+
+  <meta name="theme-color" content="#4a53fa">
+
+  <!-- iOS иконка (файл в /public/icons/...) -->
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="brand">Ravintolat</div>
+      <nav class="nav">
+        <button id="openLogin" class="btn ghost">Kirjaudu</button>
+        <a href="/profile.html" class="btn ghost">Profiili</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container center">
+      <h1>Syö hyvin – löydä lähin ravintola</h1>
+      <div class="toggle-group" role="tablist" aria-label="Ruokalista-tyyppi">
+        <button class="chip is-active" data-menu="day" aria-selected="true">Päivän ruokalista</button>
+        <button class="chip" data-menu="week" aria-selected="false">Viikon ruokalista</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="filters">
+    <div class="container">
+      <div class="filters-row">
+        <div class="field">
+          <label for="citySelect">Kaupunki</label>
+          <select id="citySelect">
+            <option value="">Kaikki</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="providerSelect">Palveluntarjoaja</label>
+          <select id="providerSelect">
+            <option value="">Kaikki</option>
+          </select>
+        </div>
+        <div class="field grow">
+          <label for="searchInput">Haku</label>
+          <input id="searchInput" type="text" placeholder="Hae ravintolaa..." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container two-col">
+    <section class="list-col">
+      <div id="restaurantsList" class="cards"></div>
+    </section>
+    <aside class="map-col">
+      <div id="map" class="map"></div>
+      <div class="geo-note" id="geoNote" hidden>
+        Sijaintia ei voitu hakea. Näytetään ravintolat ilman lähimmän korostusta.
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="authDialog">
+    <form method="dialog" class="dialog">
+      <h2>Kirjaudu / Rekisteröidy</h2>
+      <label>Sähköposti <input type="email" id="authEmail" required></label>
+      <label>Salasana <input type="password" id="authPassword" required></label>
+      <div class="row">
+        <button id="loginBtn" class="btn primary" value="close">Kirjaudu</button>
+        <button id="registerBtn" class="btn" value="close">Rekisteröidy</button>
+        <button class="btn ghost" value="cancel">Peruuta</button>
+      </div>
+    </form>
+  </dialog>
+  
+  <dialog id="profileDialog">
+    <form method="dialog" class="dialog">
+      <h2>Profiili</h2>
+      <p class="muted">Voit päivittää tietosi ja lisätä profiilikuvan.</p>
+      <label>Nimi <input type="text" id="profileName" placeholder="Etunimi Sukunimi"></label>
+      <label>Sähköposti (vain luku) <input type="email" id="profileEmail" disabled></label>
+      <label>Profiilikuva <input type="file" id="profileImage" accept="image/*"></label>
+      <img id="profilePreview" class="avatar" alt="Profiilikuva" />
+      <div class="row">
+        <button id="saveProfileBtn" class="btn primary" value="close">Tallenna</button>
+        <button id="logoutBtn" class="btn danger" value="close">Kirjaudu ulos</button>
+        <button class="btn ghost" value="cancel">Sulje</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container center">
+      <small>Viimeisin päivitys: <span id="year"></span></small>
+    </div>
+  </footer>
+  
+  <script type="module" src="/src/main.ts"></script>
+  
+</body>
+</html>
